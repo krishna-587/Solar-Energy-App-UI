@@ -1,0 +1,147 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="logo-icon">☀️</span>
+      <span class="logo-text">SolarDash</span>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-outline" (click)="navigateToLogin()">Login</button>
+      <button class="btn btn-primary" (click)="navigateToSignup()">Sign Up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<main class="main-content">
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Harness the Power of the <span class="gradient-text">Sun</span>
+        </h1>
+        <p class="hero-subtitle">
+          Monitor, analyze, and optimize your solar energy generation and consumption with our intelligent dashboard platform.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-large btn-primary" (click)="navigateToSignup()">
+            Get Started Free
+          </button>
+          <button class="btn btn-large btn-outline" (click)="navigateToLogin()">
+            Sign In
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-value">10K+</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">50M+</div>
+            <div class="stat-label">kWh Tracked</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">99.9%</div>
+            <div class="stat-label">Uptime</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="solar-animation">
+          <div class="sun">☀️</div>
+          <div class="rays">
+            <div class="ray ray-1"></div>
+            <div class="ray ray-2"></div>
+            <div class="ray ray-3"></div>
+            <div class="ray ray-4"></div>
+          </div>
+          <div class="solar-panel">
+            <div class="panel-grid">
+              <div class="panel-cell"></div>
+              <div class="panel-cell"></div>
+              <div class="panel-cell"></div>
+              <div class="panel-cell"></div>
+              <div class="panel-cell"></div>
+              <div class="panel-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose SolarDash?</h2>
+        <p class="section-subtitle">
+          Everything you need to manage your solar energy in one powerful platform
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <h2 class="cta-title">Ready to Start Your Solar Journey?</h2>
+      <p class="cta-subtitle">
+        Join thousands of users who are already saving money and the planet
+      </p>
+      <button class="btn btn-large btn-white" (click)="navigateToSignup()">
+        Create Your Free Account
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-icon">☀️</span>
+          <span class="logo-text">SolarDash</span>
+        </div>
+        <p class="footer-tagline">
+          Empowering sustainable energy management for a brighter future.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Product</h4>
+          <a href="#">Features</a>
+          <a href="#">Pricing</a>
+          <a href="#">API</a>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} SolarDash. All rights reserved.</p>
+      <div class="footer-social">
+        <span>Made with ❤️ for a sustainable future</span>
+      </div>
+    </div>
+  </div>
+</footer>

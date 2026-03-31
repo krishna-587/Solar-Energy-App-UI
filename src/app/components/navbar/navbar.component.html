@@ -1,0 +1,41 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <h1 class="brand-title">
+        <span class="brand-icon">☀️</span>
+        Solar Dashboard
+      </h1>
+      <p class="brand-subtitle">Powered by Shell Global</p>
+    </div>
+
+    <div class="navbar-menu">
+      <ul class="menu-items">
+        <li class="menu-item">
+          <a (click)="navigateToDashboard()" class="menu-link">
+            <span class="menu-icon">📊</span>
+            {{ isAdmin() ? 'Admin Dashboard' : 'Dashboard' }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="navbar-end">
+      <div class="profile-section" (click)="toggleProfileMenu()">
+        <div class="profile-avatar">{{ currentUser?.username?.charAt(0)?.toUpperCase() }}</div>
+        <span class="profile-name">{{ currentUser?.username }}</span>
+        <span class="profile-role" *ngIf="isAdmin()">ADMIN</span>
+        
+        <div class="profile-menu" *ngIf="showProfileMenu">
+          <button class="profile-menu-item" (click)="navigateToProfile()">
+            <span class="menu-icon">👤</span>
+            Profile Settings
+          </button>
+          <button class="profile-menu-item logout-btn" (click)="logout()">
+            <span class="menu-icon">🚪</span>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

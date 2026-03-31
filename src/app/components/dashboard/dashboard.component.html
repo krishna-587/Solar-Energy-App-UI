@@ -1,0 +1,123 @@
+<div class="dashboard-container">
+  <app-navbar (logoutEvent)="logout()"></app-navbar>
+  
+  <div class="main-content">
+    <div *ngIf="loading" class="loading">Loading dashboard...</div>
+
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+
+    <div *ngIf="!loading && !dashboardData && !error" class="no-data-message">
+      <p>📊 No energy data available for this period</p>
+      <p>Please check back when data is available</p>
+    </div>
+
+    <div *ngIf="!loading && dashboardData" class="dashboard-content">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <h1>Welcome, <span class="username">{{ dashboardData.username }}</span></h1>
+        <p class="subtitle">Solar Dashboard powered by Shell Global</p>
+      </div>
+
+      <!-- Month/Year Selection Dropdown -->
+      <div class="selection-controls">
+        <div class="dropdown-group">
+          <label for="monthSelect">Month:</label>
+          <select 
+            id="monthSelect" 
+            [(ngModel)]="selectedMonth" 
+            (change)="onMonthChange()"
+            class="dropdown">
+            <option *ngFor="let month of months" [value]="month.value">
+              {{ month.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="dropdown-group">
+          <label for="yearSelect">Year:</label>
+          <select 
+            id="yearSelect" 
+            [(ngModel)]="selectedYear" 
+            (change)="onYearChange()"
+            class="dropdown">
+            <option *ngFor="let year of years" [value]="year">
+              {{ year }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Monthly Overview Section -->
+      <div class="overview-section">
+        <h2>Monthly Overview ({{ dashboardData.monthLabel }} {{ dashboardData.selectedYear }})</h2>
+        
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon consumption">📊</div>
+            <div class="metric-content">
+              <p class="metric-label">Energy Consumption</p>
+              <p class="metric-value">{{ dashboardData.summary.monthlyAverageConsumption | number:'1.2-2' }} kWh</p>
+              <p class="metric-subtext">Monthly Average</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon generation">⚡</div>
+            <div class="metric-content">
+              <p class="metric-label">Energy Generation</p>
+              <p class="metric-value">{{ dashboardData.summary.monthlyAverageGeneration | number:'1.2-2' }} kWh</p>
+              <p class="metric-subtext">Monthly Average</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon min-max">📈</div>
+            <div class="metric-content">
+              <p class="metric-label">Min Daily Usage</p>
+              <p class="metric-value">{{ dashboardData.minConsumption?.consumptionKwh | number:'1.2-2' }} kWh</p>
+              <p class="metric-subtext">on {{ dashboardData.minConsumption?.date || 'N/A' }}</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon min-max">📊</div>
+            <div class="metric-content">
+              <p class="metric-label">Max Daily Usage</p>
+              <p class="metric-value">{{ dashboardData.maxConsumption?.consumptionKwh | number:'1.2-2' }} kWh</p>
+              <p class="metric-subtext">on {{ dashboardData.maxConsumption?.date || 'N/A' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <h2>Daily Energy Metrics</h2>
+        <div class="charts-container">
+          <app-chart 
+            [labels]="dashboardData.dailyLabels"
+            [consumptionData]="dashboardData.dailyConsumption"
+            [generationData]="dashboardData.dailyGeneration"
+            [exportData]="dashboardData.dailyExport">
+          </app-chart>
+        </div>
+      </div>
+
+      <!-- Alerts Section -->
+      <div *ngIf="dashboardData.alerts.length > 0" class="alerts-section">
+        <h2>Usage Alerts</h2>
+        <div class="alerts-list">
+          <div *ngFor="let alert of dashboardData.alerts" class="alert-item">
+            <span class="alert-date">{{ alert.date }}</span>
+            <span class="alert-message">{{ alert.message }}</span>
+            <span class="alert-value">{{ alert.consumptionKwh | number:'1.2-2' }} kWh</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="dashboardData.alerts.length === 0" class="no-alerts">
+        <p>✓ No usage alerts for this period</p>
+      </div>
+    </div>
+  </div>
+</div>
